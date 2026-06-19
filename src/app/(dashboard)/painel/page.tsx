@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import { CalendarDays, CircleDollarSign, Route, UsersRound } from "lucide-react";
+import { Card } from "@/components/ui/card";
+
+export const metadata: Metadata = { title: "Visão geral" };
+
+const cards = [[Route, "Peregrinações ativas", "2"], [UsersRound, "Peregrinos", "124"], [CircleDollarSign, "Recebimentos", "78%"], [CalendarDays, "Próxima partida", "18 dias"]] as const;
+
+export default function DashboardPage() {
+  return <div className="mx-auto max-w-7xl"><div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-sm font-semibold text-accent">Visão geral</p><h1 className="mt-1 font-display text-3xl">Acompanhe a jornada</h1><p className="mt-2 text-sm text-foreground/60">Os números abaixo são dados de demonstração.</p></div><span className="w-fit rounded-full bg-secondary px-3 py-1 text-xs font-semibold">Ambiente demonstrativo</span></div><div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(([Icon, label, value]) => <Card key={label} className="p-5"><div className="flex items-center justify-between"><Icon className="size-5 text-primary" /><span className="text-[0.65rem] font-bold uppercase tracking-wide text-foreground/45">Demonstração</span></div><p className="mt-5 text-sm text-foreground/60">{label}</p><p className="mt-1 font-display text-3xl">{value}</p></Card>)}</div><div className="mt-6 grid gap-6 xl:grid-cols-[1.3fr_.7fr]"><Card className="p-6"><h2 className="font-display text-xl">Próximas tarefas</h2><div className="mt-5 grid gap-3">{["Revisar documentos pendentes", "Confirmar quartos da hospedagem", "Enviar aviso sobre o embarque"].map((task, index) => <div key={task} className="flex items-center gap-3 rounded-xl bg-muted/60 p-4"><span className="grid size-7 place-items-center rounded-full bg-white text-xs font-bold text-primary">{index + 1}</span><span className="text-sm font-semibold">{task}</span></div>)}</div></Card><Card className="p-6"><h2 className="font-display text-xl">Status da viagem</h2><p className="mt-4 text-sm text-foreground/60">Caminho da Esperança · demonstração</p><div className="mt-5 h-3 rounded-full bg-secondary"><div className="h-3 w-3/4 rounded-full bg-primary" /></div><p className="mt-2 text-right text-sm font-semibold">75% preparado</p></Card></div></div>;
+}
